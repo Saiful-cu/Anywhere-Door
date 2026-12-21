@@ -100,7 +100,7 @@ The game is a static site: plain files, no server code, no database. Any web hos
 
 2. Upload **everything inside** `dist/web/` to your site's public folder (often `public_html` or `www`). Pick whichever fits how you host:
    - **Shared hosting with cPanel:** use File Manager or FTP, and upload into `public_html`.
-   - **Netlify:** drag the `dist/web` folder onto app.netlify.com/drop, then add your domain under Domain settings.
+   - **Netlify (how this site is published):** connect the GitHub repository in Netlify ("Add new site" > "Import an existing project"). `netlify.toml` already tells it to run `build_web.py` and publish `dist/web`, so leave the build settings empty. Every push to `main` then rebuilds and publishes the site, and you can skip step 1. Add your domain under Domain settings. To publish without Git instead, build `dist/web` yourself and drag it onto app.netlify.com/drop.
    - **Cloudflare Pages:** create a project, choose "Upload assets", upload `dist/web`, then add a custom domain.
    - **GitHub Pages:** push the contents of `dist/web` to a repository, turn on Pages, and set the custom domain.
 

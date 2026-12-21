@@ -1,0 +1,20 @@
+# Netlify builds the site from this repo on every push to main.
+# build_web.py uses only the Python standard library, so nothing is installed.
+# $URL is set by Netlify to the site's main address (your custom domain once added),
+# which build_web.py uses for the link-preview card.
+
+[build]
+  command = "python3 tools/build_web.py --site \"$URL\""
+  publish = "dist/web"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# The fonts never change under the same name, so browsers can keep them.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
