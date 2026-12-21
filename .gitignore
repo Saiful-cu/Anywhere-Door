@@ -19,6 +19,12 @@ env/
 # Node (tests/js runs with plain node; ignore if packages are ever added)
 node_modules/
 
+# Supabase CLI local state (keep supabase/config.toml and migrations)
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+supabase/functions/.env
+
 # Local secrets and settings
 .env
 .env.*
