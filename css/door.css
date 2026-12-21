@@ -1,0 +1,1646 @@
+/* The room: the wall, the floor, the HUD across the top, the door, the things on the wall,
+   the postcard for the place, the book that opens over the room, and the game's moments (+XP, level up) */
+.room {
+    --wallc: #1F2A44;
+    --floorc: #5B3D27;
+    --on-wall: #ECE7DA;
+    --on-wall-soft: #A9B0C0;
+    --hudh: 78px;
+    position: relative;
+    isolation: isolate;
+    color-scheme: dark;
+    color: var(--on-wall);
+    background: var(--wallpaper), var(--wallc);
+    overflow-x: clip
+}
+
+body {
+    background: var(--floor), var(--floorc)
+}
+
+/* ---------- the HUD: rank, XP bar, counters, find, sound ---------- */
+.hud {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 26px;
+    padding: 14px 28px;
+    border-bottom: 1px solid rgba(233, 228, 212, .08)
+}
+
+.logo {
+    font: 700 27px/1 var(--display);
+    color: #E9E4D4;
+    letter-spacing: -.01em;
+    white-space: nowrap
+}
+
+.rank {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 1 330px
+}
+
+.lv {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 48px
+}
+
+.lv svg {
+    display: block;
+    width: 100%;
+    height: 100%
+}
+
+.lv svg path {
+    fill: #B8913A;
+    stroke: #6E5520;
+    stroke-width: 1.4
+}
+
+.lv svg circle {
+    fill: #D3AE55;
+    stroke: #8A6A26;
+    stroke-width: 1.4
+}
+
+.lv b {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 700 19px/1 var(--display);
+    color: #1F2A44
+}
+
+.rk {
+    flex: 1 1 auto;
+    display: grid;
+    gap: 3px
+}
+
+.rk b {
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.2
+}
+
+.rk small {
+    color: var(--on-wall-soft);
+    font-size: 12.5px;
+    line-height: 1.2
+}
+
+.xpbar {
+    position: relative;
+    display: block;
+    height: 12px;
+    border-radius: 6px;
+    background: #141B2E;
+    box-shadow: inset 0 0 0 1.5px #34405F;
+    overflow: hidden
+}
+
+.xpbar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 6px;
+    background: #B8913A;
+    box-shadow: inset 0 -3px 0 #96762C;
+    transition: width .9s cubic-bezier(.3, 1.3, .5, 1)
+}
+
+.counters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none
+}
+
+.counters li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px 6px 10px;
+    border-radius: 999px;
+    background: #141B2E;
+    box-shadow: inset 0 0 0 1px #2D3954
+}
+
+.ic {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #D3AE55;
+    stroke-width: 1.8;
+    stroke-linecap: round
+}
+
+.counters b {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums
+}
+
+.counters small {
+    color: var(--on-wall-soft);
+    font-size: 12.5px
+}
+
+#hStreakBox.risk small {
+    color: #E98077
+}
+
+#hKeysBox.ready {
+    box-shadow: inset 0 0 0 1.5px #B8913A
+}
+
+.find {
+    position: relative;
+    flex: 0 1 240px;
+    margin-left: auto
+}
+
+.find .ic {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    translate: 0 -50%;
+    stroke: var(--on-wall-soft);
+    pointer-events: none
+}
+
+.find input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 14px 0 37px;
+    border: 1px solid #2D3954;
+    border-radius: 999px;
+    background: #141B2E;
+    color: var(--on-wall);
+    font: 500 15px var(--ui)
+}
+
+.find input::placeholder {
+    color: var(--on-wall-soft)
+}
+
+.find ul {
+    color-scheme: light;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 30;
+    min-width: 260px;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    background: #F1ECDF;
+    color: #1F2A44;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px #B9AE93, 0 12px 28px rgba(0, 0, 0, .35);
+    max-height: 340px;
+    overflow: auto
+}
+
+.find li {
+    padding: 8px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600
+}
+
+.find li small {
+    color: #5D6476;
+    font-weight: 500
+}
+
+.find li[aria-selected=true],
+.find li:hover {
+    background: #E2D9C4
+}
+
+.iconbtn {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--on-wall)
+}
+
+.iconbtn:hover {
+    background: rgba(233, 228, 212, .08)
+}
+
+.iconbtn svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+#mute .spk {
+    fill: currentColor
+}
+
+#mute .slash,
+#mute.off .wave {
+    display: none
+}
+
+#mute.off .slash {
+    display: inline
+}
+
+/* ---------- the scene: the wall on the left, the door, the postcard ---------- */
+.scenery {
+    position: relative;
+    z-index: 1
+}
+
+/* ---------- the door: painted planks and brass, in a stone arch ---------- */
+.doorcol {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center
+}
+
+.stage {
+    --paint: #B23A32;
+    --trim: #7C2620;
+    --glass: #1F2A44;
+    position: relative;
+    aspect-ratio: 300/470;
+    padding: 14px 14px 0;
+    background: #D2C6AB;
+    border-radius: 999px 999px 0 0;
+    box-shadow: inset 0 0 0 3px #B9AA88, inset 0 0 0 13px #D2C6AB, inset 0 0 0 14px #A79875, 0 0 0 6px rgba(15, 20, 35, .35);
+    cursor: pointer;
+    outline: none
+}
+
+.stage[data-door=rare] {
+    --paint: #3F7D6E;
+    --trim: #244B41
+}
+
+.stage[data-door=gold] {
+    --paint: #B8913A;
+    --trim: #7E6223
+}
+
+.stage[data-door=volcano] {
+    --paint: #3A3230;
+    --trim: #1A1514;
+    --glass: #B23A32
+}
+
+.stage[data-door=night] {
+    --paint: #2B3A63;
+    --trim: #141D36;
+    --glass: #E3B54F
+}
+
+.stage[data-door=temple] {
+    --paint: #7F7A64;
+    --trim: #4F4B3C;
+    --glass: #3F7D6E
+}
+
+.hole {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+    background: #0D1220;
+    perspective: 1400px
+}
+
+.hole svg.scene,
+.hole img.photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block
+}
+
+.hole img.photo {
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .35s
+}
+
+.hole img.photo.on {
+    opacity: 1
+}
+
+.tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none
+}
+
+.tint.night {
+    background: rgba(12, 18, 60, .5);
+    mix-blend-mode: multiply
+}
+
+.tint.twilight {
+    background: rgba(50, 55, 120, .35);
+    mix-blend-mode: multiply
+}
+
+.tint.golden {
+    background: rgba(255, 150, 80, .22);
+    mix-blend-mode: soft-light
+}
+
+/* the name plate: an enamel sign on the photo */
+.plate {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    padding: 7px 12px 8px;
+    border-radius: 3px;
+    background: #E9E4D4;
+    color: #1F2A44;
+    box-shadow: 0 0 0 1px #B8913A, 0 0 0 3px #E9E4D4;
+    text-align: center;
+    line-height: 1.2;
+    pointer-events: none
+}
+
+.plate b {
+    display: block;
+    font: 650 clamp(17px, 4.6vw, 21px) var(--display)
+}
+
+.plate span {
+    font-size: 13px
+}
+
+.door {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 50%;
+    transition: transform 1.1s cubic-bezier(.6, .05, .3, 1);
+    transform-style: preserve-3d
+}
+
+.door svg {
+    width: 100%;
+    height: 100%;
+    display: block
+}
+
+.open .door {
+    transform: rotateY(-104deg)
+}
+
+.stage:not(.open):hover .door {
+    transform: rotateY(-4deg)
+}
+
+.door .paint {
+    fill: var(--paint);
+    transition: fill .45s
+}
+
+.door .seam {
+    fill: none;
+    stroke: var(--trim);
+    stroke-width: 2.5;
+    opacity: .75
+}
+
+.door .grain {
+    fill: none;
+    stroke: var(--trim);
+    stroke-width: 1.2;
+    opacity: .3
+}
+
+.door .brass {
+    fill: #B8913A;
+    stroke: #6E5520;
+    stroke-width: 2
+}
+
+.stage[data-door=gold] .brass {
+    fill: #6E5520;
+    stroke: #4F3C15
+}
+
+.door .rivet circle {
+    fill: #6E5520;
+    stroke: none
+}
+
+.door .glass {
+    fill: var(--glass);
+    transition: fill .45s
+}
+
+.door .bar {
+    fill: none;
+    stroke: #B8913A;
+    stroke-width: 4
+}
+
+.door .ring {
+    fill: none;
+    stroke: #B8913A;
+    stroke-width: 6
+}
+
+.door .keyhole {
+    fill: #1F2A44;
+    stroke: none
+}
+
+.door .shine {
+    fill: none;
+    stroke: #E6CF94;
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: .7
+}
+
+/* the stone step, standing on the floor */
+.step {
+    position: relative;
+    z-index: 1;
+    height: 14px;
+    border-radius: 2px;
+    background: #B9AE93;
+    box-shadow: inset 0 -4px 0 #9C9074
+}
+
+.hint {
+    margin: 12px 0 0;
+    color: #D8CBAE;
+    font-size: 14px;
+    text-align: center
+}
+
+/* ---------- on the floor: knock, the guessing lever, which door ---------- */
+.ctl {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px
+}
+
+.knock {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 28px 0 20px;
+    border: 0;
+    border-radius: 30px;
+    background: #C49B3F;
+    color: #1F2A44;
+    font: 700 19px var(--ui);
+    box-shadow: inset 0 -5px 0 #8F6E26, 0 3px 0 #2E1F12
+}
+
+.knock:hover {
+    background: #D0A84A
+}
+
+.knock:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 -2px 0 #8F6E26, 0 0 0 #2E1F12
+}
+
+.knock svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: #1F2A44;
+    stroke-width: 2.6
+}
+
+.lever {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 56px;
+    padding: 0 20px 0 14px;
+    border: 0;
+    border-radius: 30px;
+    background: #2C1E13;
+    color: var(--on-wall);
+    font: 650 16px var(--ui);
+    box-shadow: inset 0 0 0 1.5px #6B4A2E, 0 3px 0 #1E140C
+}
+
+.lever:hover {
+    background: #3A2819
+}
+
+.lever i {
+    position: relative;
+    flex: none;
+    width: 40px;
+    height: 24px;
+    border-radius: 12px;
+    background: #141B2E;
+    box-shadow: inset 0 0 0 1.5px #4A5675
+}
+
+.lever i::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #A9B0C0;
+    transition: transform .2s cubic-bezier(.3, 1.4, .5, 1)
+}
+
+.lever[aria-pressed=true] i {
+    background: #3F7D6E;
+    box-shadow: inset 0 0 0 1.5px #5E9F8E
+}
+
+.lever[aria-pressed=true] i::after {
+    transform: translateX(16px);
+    background: #E9E4D4
+}
+
+.lever.sm {
+    min-height: 44px;
+    margin-top: 10px;
+    font-size: 14px
+}
+
+/* the doors you can choose: small painted doors standing on the floor */
+.doorpick {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 8px;
+    margin-top: 14px
+}
+
+.dp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-height: 0;
+    padding: 6px 8px 5px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: #E9E4D4;
+    font: 600 12.5px/1.2 var(--ui)
+}
+
+.dp:hover {
+    background: rgba(233, 228, 212, .07)
+}
+
+.dp span {
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent
+}
+
+.dp[aria-pressed=true] span {
+    border-bottom-color: #C49B3F
+}
+
+.dp small {
+    color: #D3AE55;
+    font-size: 11px
+}
+
+.minidoor {
+    width: 24px;
+    height: 35px;
+    transition: transform .15s
+}
+
+.dp:hover .minidoor {
+    transform: translateY(-2px)
+}
+
+.minidoor .d {
+    fill: var(--c);
+    stroke: rgba(0, 0, 0, .4);
+    stroke-width: 1
+}
+
+.minidoor .k {
+    fill: #C49B3F
+}
+
+.locked .minidoor .d {
+    fill-opacity: .4
+}
+
+.locked .minidoor .k {
+    display: none
+}
+
+.minidoor .lock rect {
+    fill: #C49B3F
+}
+
+.minidoor .lock path {
+    fill: none;
+    stroke: #C49B3F;
+    stroke-width: 1.6
+}
+
+.m-main {
+    --c: #B23A32
+}
+
+.m-volcano {
+    --c: #4A3F3C
+}
+
+.m-night {
+    --c: #3B4C7D
+}
+
+.m-temple {
+    --c: #8F8970
+}
+
+/* the small door chip used in Today's unlock buttons */
+.mini {
+    display: inline-block;
+    flex: none;
+    width: 13px;
+    height: 19px;
+    border-radius: 7px 7px 1px 1px;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25)
+}
+
+/* ---------- things on the wall ---------- */
+.wall {
+    position: relative
+}
+
+.obj {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 0;
+    padding: 6px 4px 4px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--on-wall);
+    text-align: center
+}
+
+.obj svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 4px 0 rgba(8, 12, 22, .35));
+    transition: transform .2s cubic-bezier(.3, 1.4, .5, 1)
+}
+
+.obj:hover svg {
+    transform: translateY(-3px) rotate(-1.2deg)
+}
+
+.obj:active svg {
+    transform: translateY(1px)
+}
+
+.lbl {
+    display: grid;
+    line-height: 1.25
+}
+
+.lbl b {
+    font-size: 14px;
+    font-weight: 650
+}
+
+.lbl small {
+    white-space: nowrap;
+    color: var(--on-wall-soft);
+    font-size: 12.5px
+}
+
+/* news on an object: a red wax dot */
+.obj.ping::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #B23A32;
+    box-shadow: inset 0 0 0 3px #8E2B25, 0 2px 0 rgba(0, 0, 0, .35)
+}
+
+.obj.bump svg {
+    animation: bump .55s cubic-bezier(.3, 1.4, .5, 1)
+}
+
+@keyframes bump {
+    35% {
+        transform: translateY(-8px) rotate(-3deg) scale(1.04)
+    }
+
+    70% {
+        transform: translateY(2px) rotate(1deg)
+    }
+}
+
+.obj text {
+    text-anchor: middle;
+    font-family: var(--ui)
+}
+
+/* the tear-off calendar */
+.o-cal .nail {
+    fill: #8C8473
+}
+
+.o-cal .pages {
+    stroke: #B9AE93;
+    stroke-width: 2;
+    fill: none
+}
+
+.o-cal .pad {
+    fill: #F1ECDF;
+    stroke: #C9BFA6
+}
+
+.o-cal .band {
+    fill: #B23A32
+}
+
+.o-cal .ring {
+    fill: #C49B3F;
+    stroke: #6E5520
+}
+
+.o-cal .bt {
+    fill: #F6EEDC;
+    font-size: 12px;
+    font-weight: 650
+}
+
+.o-cal .big {
+    fill: #1F2A44;
+    font: 700 44px var(--display)
+}
+
+.o-cal .sm {
+    fill: #6B7184;
+    font-size: 11px;
+    font-weight: 600
+}
+
+.o-cal .done circle {
+    fill: none;
+    stroke: #3F7D6E;
+    stroke-width: 2.6
+}
+
+.o-cal .done .in {
+    stroke-width: 1;
+    stroke-dasharray: 2.5 2.5
+}
+
+.o-cal .done text {
+    fill: #3F7D6E;
+    font-size: 10px;
+    font-weight: 700
+}
+
+/* the key rack */
+.o-keys .board {
+    fill: #6B4A2E;
+    stroke: #4A321F;
+    stroke-width: 1.5
+}
+
+.o-keys .screw {
+    fill: #C49B3F
+}
+
+.o-keys .hook {
+    fill: none;
+    stroke: #A98432;
+    stroke-width: 3;
+    stroke-linecap: round
+}
+
+.hkey circle,
+.hkey path {
+    fill: none;
+    stroke: #D9B45A;
+    stroke-width: 3.6;
+    stroke-linecap: round
+}
+
+.hkey.swing {
+    animation: swing 1.1s ease-out
+}
+
+@keyframes swing {
+    0% {
+        transform: translateY(-30px) rotate(0)
+    }
+
+    30% {
+        transform: rotate(18deg)
+    }
+
+    55% {
+        transform: rotate(-11deg)
+    }
+
+    78% {
+        transform: rotate(5deg)
+    }
+}
+
+.o-keys .more {
+    fill: var(--on-wall);
+    font-size: 15px;
+    font-weight: 700
+}
+
+/* the framed map */
+.o-map .frame,
+.o-medals .frame {
+    fill: #5E4029;
+    stroke: #3E2A1A;
+    stroke-width: 1.5
+}
+
+.o-map .sheet {
+    fill: #E9E4D4
+}
+
+.o-map .land {
+    fill: #CDBF9C;
+    stroke: #A89A75
+}
+
+.o-map .route {
+    fill: none;
+    stroke: #B23A32;
+    stroke-width: 2;
+    stroke-dasharray: 4 3.5;
+    stroke-linecap: round
+}
+
+.o-map .pin {
+    fill: #B23A32
+}
+
+.o-map .rose {
+    fill: none;
+    stroke: #1F2A44;
+    stroke-width: 1.2
+}
+
+/* the medal case */
+.o-medals .felt {
+    fill: #2C584D
+}
+
+#medals circle {
+    fill: none;
+    stroke: rgba(233, 228, 212, .28);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3
+}
+
+#medals .rib {
+    fill: none;
+    stroke: rgba(233, 228, 212, .16);
+    stroke-width: 4
+}
+
+#medals .got circle {
+    fill: #C49B3F;
+    stroke: #6E5520;
+    stroke-width: 2;
+    stroke-dasharray: none
+}
+
+#medals .got .rib {
+    stroke: #B23A32
+}
+
+/* the passport on its shelf */
+.o-pass .leaves {
+    fill: #E9E4D4;
+    stroke: #B9AE93
+}
+
+.o-pass .cover {
+    fill: #7A2E2A;
+    stroke: #561E1B;
+    stroke-width: 1.5
+}
+
+.o-pass .emb {
+    fill: none;
+    stroke: #D9B45A;
+    stroke-width: 2
+}
+
+.o-pass .ptxt {
+    fill: #D9B45A;
+    font: 600 10.5px var(--display)
+}
+
+.o-pass .tag rect {
+    fill: #E9E4D4;
+    stroke: #B9AE93
+}
+
+.o-pass .tag text {
+    fill: #1F2A44;
+    font-size: 12px;
+    font-weight: 700
+}
+
+.o-pass .string {
+    stroke: #B9AE93;
+    stroke-width: 1.2;
+    fill: none
+}
+
+.o-pass .shelf {
+    fill: #6B4A2E;
+    stroke: #4A321F
+}
+
+.o-pass .bracket {
+    fill: none;
+    stroke: #4A321F;
+    stroke-width: 3
+}
+
+/* ---------- the postcard: this place, pinned to the wall ---------- */
+.postcard {
+    color-scheme: light;
+    position: relative;
+    background: var(--grain), #EFE9DB;
+    color: var(--ink);
+    padding: 26px 28px 24px;
+    border-radius: 2px;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .2), 0 18px 40px rgba(5, 8, 16, .45)
+}
+
+.postcard::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 112px;
+    height: 24px;
+    translate: -50% 0;
+    rotate: -3deg;
+    background: rgba(226, 218, 196, .78);
+    box-shadow: 0 0 0 1px rgba(170, 158, 128, .45)
+}
+
+/* ---------- the book that opens over the room ---------- */
+.sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(9, 13, 24, .62)
+}
+
+.book {
+    color-scheme: light;
+    display: flex;
+    flex-direction: column;
+    width: min(780px, 100%);
+    height: min(88vh, 940px);
+    background: var(--grain), #EEE8DA;
+    color: var(--ink);
+    border-radius: 3px 8px 8px 3px;
+    box-shadow: -10px 0 0 #6E2723, -10px 0 0 1px #4A1815, 0 0 0 1px #B9AE93, 0 26px 60px rgba(0, 0, 0, .5);
+    animation: bookin .28s cubic-bezier(.2, 1.1, .4, 1)
+}
+
+@keyframes bookin {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.97)
+    }
+}
+
+.sheethead {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px 0 18px;
+    border-bottom: 1px solid var(--line)
+}
+
+.sheethead .close {
+    color: var(--ink)
+}
+
+.sheethead .close:hover {
+    background: rgba(31, 42, 68, .07)
+}
+
+.booktabs {
+    flex: 1 1 auto;
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none
+}
+
+.booktabs::-webkit-scrollbar {
+    display: none
+}
+
+.booktabs button {
+    position: relative;
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 0 12px;
+    margin-bottom: -1px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--soft);
+    font: 650 16px var(--ui);
+    white-space: nowrap
+}
+
+.booktabs button:hover {
+    color: var(--ink)
+}
+
+.booktabs button[aria-selected=true] {
+    color: var(--ink);
+    border-bottom-color: var(--red)
+}
+
+.booktabs button:focus-visible {
+    outline-offset: -3px
+}
+
+.tc {
+    margin-left: 3px;
+    color: var(--soft);
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums
+}
+
+.tc:empty {
+    display: none
+}
+
+.booktabs button.ping::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red)
+}
+
+.bookbody {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 22px 28px 30px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent
+}
+
+/* ---------- game moments: numbers that rise, and level up ---------- */
+.floater {
+    position: fixed;
+    z-index: 66;
+    translate: -50% -50%;
+    color: #E3B54F;
+    font: 800 19px var(--ui);
+    text-shadow: 0 2px 0 #141B2E, 0 0 1px #141B2E;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: floatup 1.5s cubic-bezier(.2, .8, .3, 1) forwards
+}
+
+.floater.f-key {
+    color: #F2E8CF
+}
+
+@keyframes floatup {
+    0% {
+        opacity: 0;
+        transform: translateY(6px) scale(.7)
+    }
+
+    14% {
+        opacity: 1;
+        transform: translateY(-12px) scale(1.15)
+    }
+
+    70% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-64px) scale(1)
+    }
+}
+
+.levelup {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    display: grid;
+    place-items: center;
+    background: rgba(9, 13, 24, .6);
+    cursor: pointer
+}
+
+.lu {
+    text-align: center;
+    color: #E9E4D4
+}
+
+.lu .lv {
+    display: block;
+    width: 136px;
+    height: 136px;
+    margin: 0 auto 12px
+}
+
+.lu .lv b {
+    font-size: 54px
+}
+
+.lu p {
+    margin: 0;
+    color: #E3B54F;
+    font-size: 17px;
+    font-weight: 700
+}
+
+.lu h2 {
+    margin: 2px 0 4px;
+    font: 700 clamp(40px, 7vw, 62px)/1.05 var(--display)
+}
+
+.lu small {
+    color: #A9B0C0;
+    font-size: 14px
+}
+
+.levelup.go .lv {
+    animation: medal .8s cubic-bezier(.2, 1.5, .4, 1)
+}
+
+.levelup.go h2,
+.levelup.go p {
+    animation: rise .5s .18s both
+}
+
+@keyframes medal {
+    from {
+        transform: scale(.2) rotate(-90deg);
+        opacity: 0
+    }
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(14px);
+        opacity: 0
+    }
+}
+
+/* ---------- wide screens: the whole room on one screen ---------- */
+@media(min-width:1100px) {
+    .room {
+        --dh: min(clamp(380px, calc(100vh - 318px), 640px), calc((100vw - 840px) * 1.567));
+        --floorline: calc(var(--hudh) + 26px + var(--dh) + 14px);
+        height: max(100vh, 700px);
+        display: grid;
+        grid-template-rows: var(--hudh) minmax(0, 1fr)
+    }
+
+    body {
+        overflow: hidden
+    }
+
+    /* the wainscot under the chair rail, and the floor from the step down */
+    .room::before,
+    .room::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        z-index: 0
+    }
+
+    .room::before {
+        top: calc(var(--floorline) - var(--dh) * .3);
+        height: calc(var(--dh) * .3);
+        background: var(--panels), #19213A;
+        border-top: 7px solid #5E4029;
+        box-shadow: 0 -1px 0 #7A573A
+    }
+
+    .room::after {
+        top: var(--floorline);
+        bottom: 0;
+        background: var(--floor), var(--floorc);
+        box-shadow: inset 0 6px 0 rgba(0, 0, 0, .25)
+    }
+
+    .hud {
+        height: var(--hudh);
+        flex-wrap: nowrap
+    }
+
+    .counters {
+        flex-wrap: nowrap
+    }
+
+    .counters li {
+        white-space: nowrap
+    }
+
+    .scenery {
+        display: grid;
+        grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(360px, 580px);
+        gap: 28px;
+        width: 100%;
+        max-width: 1780px;
+        margin: 0 auto;
+        padding: 26px 32px 0;
+        min-height: 0
+    }
+
+    .wall {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "cal map" "keys keys" "med pass";
+        align-content: space-between;
+        gap: 8px 10px;
+        height: calc(var(--dh) + 14px)
+    }
+
+    .o-cal {
+        grid-area: cal;
+        width: calc(var(--dh) * .19);
+        justify-self: center
+    }
+
+    .o-map {
+        grid-area: map;
+        width: calc(var(--dh) * .23);
+        margin-top: calc(var(--dh) * .035)
+    }
+
+    .o-keys {
+        grid-area: keys;
+        width: calc(var(--dh) * .31);
+        justify-self: center
+    }
+
+    .o-medals {
+        grid-area: med;
+        width: calc(var(--dh) * .2);
+        align-self: end;
+        margin-bottom: calc(var(--dh) * .03)
+    }
+
+    .o-pass {
+        grid-area: pass;
+        width: calc(var(--dh) * .25);
+        align-self: end
+    }
+
+    .stage {
+        height: var(--dh)
+    }
+
+    .step {
+        width: calc(var(--dh) * .64 + 26px)
+    }
+
+    .postcard {
+        align-self: start;
+        max-height: calc(100% - 26px);
+        overflow: auto;
+        margin-top: 6px;
+        rotate: .35deg;
+        scrollbar-width: thin;
+        scrollbar-color: #CFC5AE transparent
+    }
+
+    .postcard::before {
+        top: 0
+    }
+}
+
+@media(min-width:1100px) and (max-width:1439px) {
+    .hud {
+        gap: 12px 16px;
+        padding: 12px 22px
+    }
+
+    .logo {
+        font-size: 23px
+    }
+
+    .counters small {
+        display: none
+    }
+
+    .find {
+        flex-basis: 190px
+    }
+
+    .scenery {
+        grid-template-columns: 230px minmax(0, 1fr) minmax(340px, 440px);
+        gap: 20px;
+        padding: 24px 22px 0
+    }
+
+    .room {
+        --dh: min(clamp(360px, calc(100vh - 318px), 600px), calc((100vw - 760px) * 1.567))
+    }
+}
+
+/* ---------- phones and tablets: the wall, then the door on the floor, then the postcard ---------- */
+@media(max-width:1099px) {
+    .room {
+        --dw: min(72vw, 330px);
+        background: var(--floor), var(--floorc)
+    }
+
+    .hud {
+        background: var(--wallpaper), var(--wallc);
+        padding: 12px 16px;
+        gap: 10px 14px
+    }
+
+    .logo {
+        font-size: 23px;
+        flex: 1 1 auto
+    }
+
+    .hud .iconbtn {
+        order: 1
+    }
+
+    .rank {
+        order: 2;
+        flex: 1 1 100%
+    }
+
+    .counters {
+        order: 3;
+        flex: 1 1 100%;
+        gap: 6px
+    }
+
+    .counters li {
+        flex: 1 1 0;
+        justify-content: center;
+        padding: 6px 8px
+    }
+
+    .counters small {
+        display: none
+    }
+
+    .find {
+        order: 4;
+        flex: 1 1 100%;
+        margin: 0
+    }
+
+    .scenery {
+        display: flex;
+        flex-direction: column
+    }
+
+    .wall {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 8px 14px;
+        padding: 10px 12px 4px;
+        background: var(--wallpaper), var(--wallc)
+    }
+
+    .wall::-webkit-scrollbar {
+        display: none
+    }
+
+    .obj {
+        flex: none
+    }
+
+    .o-cal {
+        width: 86px
+    }
+
+    .o-keys {
+        width: 136px
+    }
+
+    .o-map {
+        width: 118px
+    }
+
+    .o-medals {
+        width: 100px
+    }
+
+    .o-pass {
+        width: 124px
+    }
+
+    .lbl small {
+        font-size: 11.5px
+    }
+
+    .doorcol {
+        z-index: 0;
+        isolation: isolate;
+        padding: 16px 16px 22px;
+        background: var(--wallpaper), var(--wallc)
+    }
+
+    /* the floor starts at the step */
+    .doorcol::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: calc(16px + var(--dw) * 1.567 + 14px);
+        z-index: -1;
+        background: var(--floor), var(--floorc);
+        box-shadow: inset 0 6px 0 rgba(0, 0, 0, .25)
+    }
+
+    .stage {
+        width: var(--dw)
+    }
+
+    .step {
+        width: calc(var(--dw) + 22px)
+    }
+
+    .postcard {
+        margin: 6px 14px 34px;
+        padding: 24px 18px 20px
+    }
+
+    .sheet {
+        padding: 0
+    }
+
+    .book {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        box-shadow: none;
+        animation: bookup .3s cubic-bezier(.2, 1, .4, 1)
+    }
+
+    .sheethead {
+        padding-left: 6px
+    }
+
+    .booktabs button {
+        padding: 0 10px;
+        font-size: 15px
+    }
+
+    .bookbody {
+        padding: 18px 16px 28px
+    }
+}
+
+@keyframes bookup {
+    from {
+        transform: translateY(40px);
+        opacity: 0
+    }
+}
+
+@media(max-width:600px) {
+    .wall {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 10px 8px 2px
+    }
+
+    .obj {
+        padding: 4px 0 2px;
+        gap: 3px
+    }
+
+    .o-cal {
+        width: 54px
+    }
+
+    .o-keys {
+        width: 82px
+    }
+
+    .o-map {
+        width: 68px
+    }
+
+    .o-medals {
+        width: 58px
+    }
+
+    .o-pass {
+        width: 74px
+    }
+
+    .lbl small {
+        display: none
+    }
+
+    .lbl b {
+        font-size: 12.5px
+    }
+
+    .obj.ping::after {
+        top: 0;
+        right: -2px;
+        width: 11px;
+        height: 11px
+    }
+}
+
+@media(max-width:420px) {
+    .knock {
+        padding: 0 22px 0 16px
+    }
+
+    .lever {
+        padding: 0 16px 0 12px;
+        font-size: 15px
+    }
+}

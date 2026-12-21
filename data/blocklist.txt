@@ -1,0 +1,4 @@
+# One entry per line: a place id (as shown on the contact sheet), a Wikidata id (Q...),
+# or a Commons photo file name. Blocked places are removed on the next run.
+# Georgia Guidestones: demolished in 2022
+Q958391

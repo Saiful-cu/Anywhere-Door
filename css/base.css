@@ -1,0 +1,148 @@
+/* Colours, type and shared controls. The door is the one bold thing on the page; everything else stays quiet. */
+:root {
+    color-scheme: light dark;
+    --ink-blue: #1F2A44;
+    --red: #B23A32;
+    --brass: #B8913A;
+    --paper: #E9E4D4;
+    --sea: #3F7D6E;
+    --bg: light-dark(#F4F1EA, #161E30);
+    --ink: light-dark(#1F2A44, #ECE7DA);
+    --soft: light-dark(#5D6476, #A4ABBB);
+    --line: light-dark(#D9D1BF, #2D3954);
+    --wall: light-dark(#E4DDCD, #232D45);
+    --red-text: light-dark(#A3342D, #E98077);
+    --brass-text: light-dark(#86661F, #D5B263);
+    --sea-text: light-dark(#2F6658, #7FC0AE);
+    --display: Fraunces, Georgia, serif;
+    --ui: 'Instrument Sans', system-ui, sans-serif;
+    /* the room: wallpaper, floorboards and the wainscot panels */
+    --wallpaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M23 11l6 12-6 12-6-12z' fill='none' stroke='%23ECE7DA' stroke-opacity='.055' stroke-width='1.2'/%3E%3Cg fill='%23ECE7DA' fill-opacity='.06'%3E%3Ccircle cx='0' cy='0' r='1.8'/%3E%3Ccircle cx='46' cy='0' r='1.8'/%3E%3Ccircle cx='0' cy='46' r='1.8'/%3E%3Ccircle cx='46' cy='46' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+    --floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='56'%3E%3Cg stroke='%233A2717' stroke-width='1.6' stroke-opacity='.8'%3E%3Cpath d='M0 1h260M0 29h260M168 1v28M64 29v28'/%3E%3C/g%3E%3Cg fill='none' stroke='%23805C3D' stroke-opacity='.3'%3E%3Cpath d='M8 12c40-3 80 4 150-1M178 20c30 2 50-2 78 1M10 42c20 2 40-1 50 1M74 38c60-3 120 4 180-1M80 50c50 1 90-2 170 1'/%3E%3C/g%3E%3C/svg%3E");
+    --panels: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='300' preserveAspectRatio='none' viewBox='0 0 170 300'%3E%3Crect x='16' y='30' width='138' height='240' rx='3' fill='none' stroke='%232C3858' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3Crect x='24' y='44' width='122' height='212' rx='2' fill='none' stroke='%23131A2E' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/170px 100% repeat-x;
+    /* paper grain for the passport, toasts and dialogs */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .32 0 0 0 0 .22 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
+}
+
+:root[data-theme=light] {
+    color-scheme: light
+}
+
+:root[data-theme=dark] {
+    color-scheme: dark
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0
+}
+
+body {
+    margin: 0;
+    background: #5B3D27;
+    color: var(--ink);
+    font: 16px/1.5 var(--ui);
+    overflow-x: clip
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+    line-height: 1.15;
+    font-weight: 650
+}
+
+button,
+select {
+    font: 600 15px var(--ui);
+    min-height: 44px;
+    border-radius: 6px;
+    cursor: pointer
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible,
+input:focus-visible,
+.stage:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px
+}
+
+.go {
+    background: var(--red);
+    color: #fff;
+    border: 0;
+    padding: 0 20px
+}
+
+.go:hover {
+    background: #962F28
+}
+
+.ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+    padding: 0 16px
+}
+
+.ghost:hover:not(:disabled) {
+    border-color: var(--ink)
+}
+
+.ghost:disabled {
+    cursor: default;
+    color: var(--soft)
+}
+
+.txt,
+.link {
+    background: none;
+    border: 0;
+    padding: 0 4px;
+    color: var(--soft);
+    text-decoration: underline;
+    text-underline-offset: 3px
+}
+
+.txt:hover,
+.link:hover {
+    color: var(--ink)
+}
+
+.sm {
+    min-height: 40px;
+    font-size: 14px;
+    padding: 0 12px
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap
+}
+
+[hidden] {
+    display: none !important
+}
+
+.defs {
+    position: absolute
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important
+    }
+}

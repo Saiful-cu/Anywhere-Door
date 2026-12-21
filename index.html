@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wander Door</title>
+<meta name="description" content="Knock, and the door opens onto one of 1,000 real places on Earth. Collect passport stamps, earn keys for themed doors, and guess the daily door.">
+<meta name="claude:search" content="A playful magic-door game: knock and the door swings open onto one of 1,000 real places on Earth, showing a real photo of its best-known view shaded for the sun's real position there right now, with the local time, a fact and links to Street View and a map. Collect passport stamps, finish continent sets, earn XP and badges, rank up, play Guess the place with hints, open the daily door, earn keys from daily quests to unlock themed doors (Volcano, Night City, Lost Temple), find rare places, and share a link to a place or a guessing challenge. Like a teleporter, travel randomizer or geography quiz.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1F2A44">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/door.css">
+<link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+<main class="room" id="room">
+<header class="hud" id="hud">
+  <h1 class="logo">The Wander Door</h1>
+  <div class="rank">
+    <span class="lv" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 2l4.6 3.4 5.7-.5 2.1 5.4 5 2.8-.9 5.6 2.7 5-3.9 4.2-.4 5.7-5.5 1.6-3.4 4.6-5.3-2.1-5.3 2.1-3.4-4.6-5.5-1.6-.4-5.7L2.5 23.7l2.7-5-.9-5.6 5-2.8 2.1-5.4 5.7.5z"/><circle cx="22" cy="22.5" r="13"/></svg><b id="lv">1</b></span>
+    <div class="rk"><b id="rankName"></b><span class="xpbar" aria-hidden="true"><i id="xpFill"></i></span><small id="xpText"></small></div>
+  </div>
+  <ul class="counters" aria-label="Your progress">
+    <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="4.5"/></svg><b id="hStamps"></b><small>stamps</small></li>
+    <li id="hKeysBox"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="5.5" cy="10" r="3.5"/><path d="M9 10h9.5M15.5 10v3.5M18.5 10v2.5"/></svg><b id="hKeys"></b><small>keys</small></li>
+    <li id="hStreakBox"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3M4 4l2.1 2.1M13.9 13.9L16 16M4 16l2.1-2.1M13.9 6.1L16 4"/></svg><b id="hStreak"></b><small id="hStreakT">day streak</small></li>
+    <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 1.5l2.5 6M14 1.5l-2.5 6"/><circle cx="10" cy="13" r="5.5"/></svg><b id="hBadges"></b><small>badges</small></li>
+  </ul>
+  <div class="find"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6L17.5 17.5"/></svg><input type="search" id="find" placeholder="Find a place…" aria-label="Find a place" autocomplete="off" role="combobox" aria-controls="findList" aria-expanded="false" aria-autocomplete="list"><ul id="findList" role="listbox" aria-label="Matching places" hidden></ul></div>
+  <button class="iconbtn" id="mute" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="slash" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
+</header>
+
+<div class="scenery">
+<div class="wall" role="group" aria-label="On the wall">
+  <button class="obj o-cal" data-open="today" id="oCal" aria-label="Daily door">
+    <svg viewBox="0 0 120 134" aria-hidden="true">
+      <circle class="nail" cx="60" cy="7" r="3"/>
+      <path class="pages" d="M14 126h92M16 129.5h88"/>
+      <rect class="pad" x="10" y="16" width="100" height="108" rx="3"/>
+      <rect class="band" x="10" y="16" width="100" height="28" rx="3"/>
+      <rect class="ring" x="33" y="10" width="6" height="14" rx="3"/><rect class="ring" x="81" y="10" width="6" height="14" rx="3"/>
+      <text class="bt" x="60" y="35">Daily door</text>
+      <text class="big" x="60" y="94" id="calNo">1</text>
+      <text class="sm" x="60" y="114" id="calSub">today</text>
+      <g class="done" id="calDone" hidden><circle cx="88" cy="96" r="19"/><circle class="in" cx="88" cy="96" r="15"/><text x="88" y="100" transform="rotate(-14 88 96)">Done</text></g>
+    </svg>
+    <span class="lbl"><b>Daily door</b><small id="calL">One place for everyone</small></span>
+  </button>
+  <button class="obj o-keys" data-open="today" id="oKeys" aria-label="Keys and today's quests">
+    <svg viewBox="0 0 160 118" aria-hidden="true">
+      <rect class="board" x="6" y="14" width="148" height="24" rx="3"/>
+      <circle class="screw" cx="17" cy="26" r="2.6"/><circle class="screw" cx="143" cy="26" r="2.6"/>
+      <path class="hook" d="M40 38v11a5.5 5.5 0 0 1-11 0M85 38v11a5.5 5.5 0 0 1-11 0M130 38v11a5.5 5.5 0 0 1-11 0"/>
+      <g id="rack"></g>
+    </svg>
+    <span class="lbl"><b>Keys <span id="rackN"></span></b><small id="rackL"></small></span>
+  </button>
+  <button class="obj o-map" data-open="atlas" aria-label="Atlas">
+    <svg viewBox="0 0 150 108" aria-hidden="true">
+      <rect class="frame" x="3" y="3" width="144" height="102" rx="2"/>
+      <rect class="sheet" x="11" y="11" width="128" height="86"/>
+      <path class="land" d="M22 30c6-7 18-8 24-3 5 4 2 10 8 12 5 2 4 9-2 11-5 2-4 9-10 8-6-1-5-8-11-10-6-2-14-11-9-18zM60 24c7-5 16-4 21 1 4 4 12 1 17 4 6 4 18 3 20 10 2 6-6 9-5 15 1 5-6 8-11 5-5-3-10 2-14-2-5-5 1-10-5-14-6-4-13 1-17-5-3-5-10-8-6-14zM66 58c5-3 11 1 11 7 0 5 4 10 0 15-4 4-10 2-11-4-1-5-6-7-5-12 0-3 2-5 5-6zM104 70c5-3 13-2 15 3 2 4-3 8-8 8-5 0-11-6-7-11z"/>
+      <path class="route" d="M34 36C52 30 64 44 78 38s20-6 30 2 4 26 6 32"/>
+      <g class="pin" id="mapPin"><circle cx="114" cy="72" r="3.6"/></g>
+      <g class="rose"><circle cx="126" cy="24" r="7"/><path d="M126 15v18M117 24h18"/></g>
+    </svg>
+    <span class="lbl"><b>Atlas</b><small id="mapL"></small></span>
+  </button>
+  <button class="obj o-medals" data-open="badges" aria-label="Badges">
+    <svg viewBox="0 0 132 100" aria-hidden="true">
+      <rect class="frame" x="3" y="3" width="126" height="94" rx="2"/>
+      <rect class="felt" x="11" y="11" width="110" height="78"/>
+      <g id="medals"></g>
+    </svg>
+    <span class="lbl"><b>Badges</b><small id="medalL"></small></span>
+  </button>
+  <button class="obj o-pass" data-open="passport" id="oPass" aria-label="Passport">
+    <svg viewBox="0 0 170 124" aria-hidden="true">
+      <g class="book" transform="rotate(-6 85 96)">
+        <rect class="leaves" x="58" y="20" width="64" height="86" rx="3"/>
+        <rect class="cover" x="54" y="16" width="64" height="86" rx="3"/>
+        <circle class="emb" cx="86" cy="52" r="14"/><path class="emb" d="M79 64V50a7 7 0 0 1 14 0v14"/>
+        <text class="ptxt" x="86" y="84">Passport</text>
+      </g>
+      <g class="tag" transform="rotate(8 140 78)"><path class="string" d="M118 70l14 6"/><rect x="128" y="66" width="34" height="22" rx="2"/><text x="145" y="81" id="passN">0</text></g>
+      <rect class="shelf" x="4" y="106" width="162" height="9" rx="1.5"/>
+      <path class="bracket" d="M24 115v8h10M146 115v8h-10"/>
+    </svg>
+    <span class="lbl"><b>Passport</b><small id="passL"></small></span>
+  </button>
+</div>
+
+<section class="doorcol" aria-label="The door">
+  <div class="stage" id="stage" tabindex="0" role="button" aria-label="Open the door">
+    <div class="hole">
+      <svg class="scene" id="scene" viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <img class="photo" id="photo" alt="" aria-hidden="true" decoding="async">
+      <div class="tint" id="tint"></div>
+      <div class="plate" id="plate" aria-hidden="true" hidden><b id="pname"></b><span id="ptime"></span></div>
+      <div class="door" id="door">
+        <svg viewBox="0 0 300 460" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="paint" width="300" height="460"/>
+          <path class="seam" d="M75 0V460M150 0V460M225 0V460"/>
+          <path class="grain" d="M22 0c5 70-4 130 2 200s-5 150 1 260M48 0c-4 90 5 150-1 230s4 160-2 230M101 0c4 60-5 140 1 210s-3 170 2 250M126 0c-3 80 4 170-2 240s4 130-1 220M176 0c4 90-4 150 1 220s-5 160 1 240M201 0c-5 70 4 160-1 230s3 150-2 230M251 0c3 80-4 140 1 220s-3 170 1 240M277 0c-4 60 5 150-1 210s4 170-2 250"/>
+          <g class="brass">
+            <path d="M0 62H118l16 8-16 8H0Z"/><path d="M0 382H118l16 8-16 8H0Z"/>
+            <g class="rivet"><circle cx="20" cy="70" r="3"/><circle cx="62" cy="70" r="3"/><circle cx="104" cy="70" r="3"/><circle cx="20" cy="390" r="3"/><circle cx="62" cy="390" r="3"/><circle cx="104" cy="390" r="3"/></g>
+            <circle cx="150" cy="160" r="40"/>
+            <circle class="glass" cx="150" cy="160" r="31"/>
+            <path class="bar" d="M150 129V191M119 160H181"/>
+            <circle cx="150" cy="238" r="9"/>
+            <circle class="ring" cx="150" cy="262" r="21"/>
+            <rect x="236" y="262" width="28" height="62" rx="5"/>
+            <circle cx="250" cy="282" r="10"/>
+            <path class="keyhole" d="M250 300a4 4 0 1 0 .1 0l3 13h-6z"/>
+          </g>
+          <path class="shine" d="M122 140a31 31 0 0 1 22-11M226 266v52"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="step"></div>
+  <p class="hint" id="hint">Click the door, or press Enter, to open it</p>
+  <div class="ctl">
+    <button class="knock" id="surprise"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="7" r="3.5"/><circle class="r" cx="16" cy="19" r="9"/></svg><span>Knock</span></button>
+    <button class="lever" id="guessBtn" aria-pressed="false"><i aria-hidden="true"></i>Guess the place</button>
+  </div>
+  <div class="doorpick" id="doorPick" role="group" aria-label="Which door"></div>
+  <button class="lever sm" id="doorBtn" aria-pressed="false" hidden><i aria-hidden="true"></i>Golden door</button>
+</section>
+
+<section class="postcard" id="placeSlot" aria-label="This place">
+    <div class="tpanel" id="tp-place">
+      <p class="sr" id="say" aria-live="polite"></p>
+      <div class="info" id="info">
+        <div class="empty"><h2>Where to?</h2><p>Behind this door are <span id="placeCount">38</span> real places, from Kyoto and Cox's Bazar to waterfalls, glaciers and temples you may never have heard of.<span id="onlineNote"></span> Each opens onto a photo shaded for where the sun is there right now.</p>
+        <ol class="how"><li><b>Knock.</b> Click the door or press Enter.</li><li><b>Collect.</b> Every new place is a stamp in your passport.</li><li><b>Earn keys.</b> Finish daily quests to unlock the Volcano, Night City and Lost Temple doors.</li><li><b>Guess.</b> Turn on Guess the place, or try today's daily door.</li></ol>
+        <button class="go big" data-next>Knock on the door</button></div>
+      </div>
+    </div>
+</section>
+</div>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+<section class="book" id="pass" role="dialog" aria-modal="true" aria-label="Your journey">
+  <div class="sheethead">
+    <div class="booktabs" role="tablist" aria-label="Your journey">
+      <button role="tab" id="t-today" data-tab="today" aria-controls="tp-today" aria-selected="true">Today <span class="tc" id="tcToday"></span></button>
+      <button role="tab" id="t-passport" data-tab="passport" aria-controls="tp-passport" aria-selected="false" tabindex="-1">Passport <span class="tc" id="tcPass"></span></button>
+      <button role="tab" id="t-badges" data-tab="badges" aria-controls="tp-badges" aria-selected="false" tabindex="-1">Badges <span class="tc" id="bcount"></span></button>
+      <button role="tab" id="t-atlas" data-tab="atlas" aria-controls="tp-atlas" aria-selected="false" tabindex="-1">Atlas <span class="tc" id="tcAtlas"></span></button>
+    </div>
+    <button class="iconbtn close" id="sheetClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="bookbody" id="bookbody">
+    <div class="tpanel ledger" id="tp-today" role="tabpanel" aria-labelledby="t-today" hidden>
+      <section class="daily" aria-labelledby="dailyT"><h3 id="dailyT">Daily door <span id="dailyNo"></span></h3><p id="dailyText"></p><div class="btnrow"><button class="go" id="dailyGo">Open today's door</button><button class="ghost sm" id="dailyShare" hidden>Share my result</button></div></section>
+      <section aria-labelledby="dqT"><h3 id="dqT">Today's quests</h3><p class="note">Each one finished is a key. Three keys open a new door.</p><ol class="dq" id="dq"></ol></section>
+      <section aria-labelledby="keyT"><h3 id="keyT">Keys <span id="keyCount"></span></h3><div class="keyring" id="keyring"></div><div class="unlock" id="unlock"></div></section>
+      <section aria-labelledby="stT"><h3 id="stT">Day streak</h3><p id="streakText"></p><ol class="week" id="week" aria-label="This week"></ol></section>
+      <section aria-labelledby="questT"><h3 id="questT">Goals</h3><ol class="goals" id="quests"></ol></section>
+    </div>
+    <div class="tpanel ledger" id="tp-passport" role="tabpanel" aria-labelledby="t-passport" hidden>
+      <p class="psum" id="passSummary"></p>
+      <div class="pagenav" id="pageNav" role="group" aria-label="Passport pages"></div>
+      <div class="paper" id="paper"></div>
+      <div class="passbtns"><button class="ghost sm" id="shareProg">Share my progress</button><button class="ghost sm" id="unhide" hidden></button><button class="txt sm" id="reset">Reset passport</button></div>
+    </div>
+    <div class="tpanel ledger" id="tp-badges" role="tabpanel" aria-labelledby="t-badges" hidden>
+      <p class="psum" id="bText"></p>
+      <ul class="badges" id="badges"></ul>
+    </div>
+    <div class="tpanel ledger" id="tp-atlas" role="tabpanel" aria-labelledby="t-atlas" hidden>
+      <h3>Continents</h3>
+      <div class="bars" id="contBars"></div>
+      <h3>Countries</h3>
+      <div class="bars" id="countries"></div>
+      <h3>Kinds of place</h3>
+      <div class="bars" id="themes"></div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="levelup" id="levelup" hidden aria-live="assertive"></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false"><filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.15" result="s"/><feComposite in="d" in2="s" operator="in"/></filter></svg>
+<dialog class="win" id="win" aria-labelledby="winT">
+  <h2 id="winT">World Wanderer!</h2>
+  <p>You have collected all 38 Classics, the door's first places, on all seven continents.</p>
+  <p><b>Reward unlocked: the golden door.</b></p>
+  <div class="ctl"><button class="go" id="winGold">Use the golden door</button><button class="ghost" id="winShare">Share it</button><button class="ghost" id="winClose">Close</button></div>
+</dialog>
+<dialog class="win dlg" id="resetD" aria-labelledby="resetT">
+  <h2 id="resetT">Reset your passport?</h2>
+  <p>This clears every stamp, badge, XP point and guess score. It can't be undone.</p>
+  <div class="ctl"><button class="go" id="resetYes">Reset everything</button><button class="ghost" id="resetNo" autofocus>Keep my passport</button></div>
+</dialog>
+<dialog class="win dlg" id="shareD" aria-labelledby="shareT">
+  <h2 id="shareT">Share</h2>
+  <p id="shareMsg"></p>
+  <label class="sr" for="shareUrl">Link</label><input id="shareUrl" readonly>
+  <p class="note" id="shareNote"></p>
+  <div class="ctl"><button class="go" id="shareCopy" autofocus>Copy link</button><button class="ghost" id="shareClose">Close</button></div>
+</dialog>
+<script src="js/config.js"></script>
+<script src="js/classics.js"></script>
+<script src="data/places.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/util.js"></script>
+<script src="js/sun.js"></script>
+<script src="js/state.js"></script>
+<script src="js/tabs.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/passport.js"></script>
+<script src="js/today.js"></script>
+<script src="js/room.js"></script>
+<script src="js/game.js"></script>
+<script src="js/share.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

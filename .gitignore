@@ -1,0 +1,33 @@
+# Build output (rebuild with tools/build_web.py and tools/build_offline.py)
+dist/
+
+# Saved Wikidata / Wikipedia / Commons answers from tools/build_places.py
+.cache/
+
+# Agent working files and run logs
+.superpowers/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Node (tests/js runs with plain node; ignore if packages are ever added)
+node_modules/
+
+# Local secrets and settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
