@@ -981,15 +981,63 @@ body {
     stroke-width: 1.5
 }
 
-.o-pass .emb {
+.o-pass .edge {
     fill: none;
-    stroke: #D9B45A;
-    stroke-width: 2
+    stroke: #CFC6AF;
+    stroke-width: .8
+}
+
+/* worn corners where the cover has been held */
+.o-pass .wear {
+    fill: none;
+    stroke: #9A4A40;
+    stroke-width: 2;
+    stroke-linecap: round
+}
+
+.o-pass .emb,
+.o-pass .chip :is(rect, circle, path) {
+    fill: none;
+    stroke: #D2AE57;
+    stroke-width: 1.6
+}
+
+.o-pass .emb.thin {
+    stroke-width: .9
+}
+
+.o-pass .emb.door {
+    fill: #D2AE57;
+    stroke: none
+}
+
+.o-pass .chip :is(rect, circle, path) {
+    stroke-width: 1
+}
+
+.o-pass :is(.ptxt, .ptop) {
+    fill: #D2AE57;
+    text-anchor: middle
+}
+
+.o-pass .ptop {
+    font: 700 7.5px var(--ui);
+    letter-spacing: .22em
 }
 
 .o-pass .ptxt {
-    fill: #D9B45A;
-    font: 600 10.5px var(--display)
+    font: 600 7.4px var(--display)
+}
+
+/* a boarding pass kept between the pages */
+.o-pass .ticket {
+    fill: #F3EEDF;
+    stroke: #B9AE93
+}
+
+.o-pass .tline {
+    stroke: #8C93A6;
+    stroke-width: 1.2
 }
 
 .o-pass .tag rect {

@@ -4,7 +4,7 @@ Knock, and a magic door opens onto one of about 1,000 real places on Earth: famo
 
 It is also a game, played in one room. The door stands in the middle. On the wall are a tear-off calendar (the daily door), a key rack (keys and today's quests), a framed map (the atlas), a medal case (badges) and your passport on a shelf; click one to open its page. The place you visit is pinned beside the door as a postcard.
 
-- **Passport:** every new place is an ink stamp with its own shape, the date and a slight tilt. Each continent has a page; stamp all its Classics and the page gets a full-page seal.
+- **Passport:** it opens like a real passport, two facing pages sewn into a burgundy cover. The first spread is the holder page, with a photo, your rank, a signature and two machine-readable lines, and the endorsements you have earned. Every new place is an immigration stamp, one of seven kinds (round, cogged, box, ticket, oval, octagon, hexagon), pressed in rubber-stamp ink with rough edges, uneven pressure and the odd double strike, and dated as a border stamp would be. Each continent has a spread; stamp all its Classics and the page gets a large seal.
 - **The 38 Classics:** the door's first, hand-picked places, with a set for each continent.
 - **Daily door:** one place a day, the same for everyone, played as a guess. The share text gives your result without the answer.
 - **Quests and keys:** three small quests a day, one key each. Three keys open a themed door (Volcano, Night City, Lost Temple) that only leads to its own kind of place.
@@ -48,7 +48,7 @@ js/                        plain scripts, loaded in this order (no build step)
   scene.js                 photo behind the door, plus the drawn fallback scene
   panel.js                 the place panel beside the door
   quiz.js                  Guess the place: four choices and two hints
-  passport.js              the passport pages and ink stamps
+  passport.js              the passport: holder page, visa spreads and ink stamps (the ink filters are in index.html)
   today.js                 the daily door, quests, keys, themed doors and the day streak
   room.js                  draws the things on the wall, the rising +XP, keys landing on the rack, and level up
   game.js                  stamps, XP, ranks, badges, goals, door paint, golden door, reset
